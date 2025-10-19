@@ -1,0 +1,222 @@
+Manejo de funciones prefijas
+
+Infija: (5>3) && (2 < 4)
+prefija: (&&) ((>) 5 3)((<) 2 4)
+
+
+Ejercicios:
+
+infija: 3 + 4*2
+prefija: (+) ((*) 4 2) 3
+
+infija: (8 - 3) + 2
+prefija: (+) ((-) 8 3) 2
+
+infija: 7 >= 5
+prefija: (>=) 7 5
+
+infija: (4 < 9) && (10 /= 3)
+prefija: (&&) ((<) 4 9) ((/=) 10 3)
+
+
+
+
+-----------------------------------
+
+
+Función sucesor (para optener el siguiente número): succ 'num'
+
+Función predecesor (para obtener el número anterior): pred 'num'
+
+Función mínimo: min 'num1' 'num2'
+
+Función máximo: max 'num1' 'num2'
+
+Función valor absoluto: abs 'num'
+
+Función raíz cuadrada: sqrt 'num'
+
+
+----------------------
+
+
+Clase 2 Haskell
+
+
+Tipos de datos en el lenguaje
+
+Los tipos de datos en Haskell se declaran así:
+
+variable :: Tipo
+
+
+
+
+
+Tipos de datos primitivos
+
+Integer: El tipo de dato Integer en Haskell permite guardar cualquier número entero por grande que sea, como:
+
+num :: Integer
+num = 16854351356532132
+
+
+Float: Tipo de dato que almacena decimales, pero solo una pequeña cantidad (depende del PC)
+
+num :: Float
+num = 3.14
+
+
+Double: Almacena el doble de decimales que el float:
+
+num :: Double
+num = 2.71825648...
+
+
+String: Tipo de dato para cadenas de texto:
+
+num :: String
+num = "Cami"
+
+
+
+
+Tuplas
+
+
+Pueden definir un tipo de dato compuesto de varios tipos de datos, como:
+
+persona :: (String, Int)
+persona = ("Cami", 18)
+
+
+
+
+Listas
+
+
+Funcionan igual que los arreglos de los demás lenguajes:
+
+edades :: [Int]
+edades = [18, 21]
+
+
+
+
+Para tipar funiones en Hakell, usamos la siguiente sintaxis:
+
+doblarNumero :: Int -> Int
+doblarNumero x = x + x
+
+Donde la primera declaración es el tipo de dato que recibe, y la segunda es el tipo de dato que retorna
+
+
+
+Cuando queremos crear un tipo de dato definido por el usuario, usamos la palabra reservada "data", por ejemplo:
+
+data Color = Rojo | Verde | Azul
+
+miColor :: Color
+
+
+Si quisiéramos usar este tipo de dato, no podríamos usar un String, porque este es un tipo de dato totalmente diferente, como:
+
+miColor = "Rojo" -- No es correcto pensar en que al ser una palabra, la función es un tipo de dato totalmente nuevo, y no un String
+
+
+
+
+
+Para mostrar estos tipos de datos nuevos al usuario hay dos formas:
+
+1) Definiendo una nueva función para hacerlo:
+
+mostrarColor :: Color -> String
+mostrarColor Rojo = "Rojo"
+
+
+2) Definiendo que deriva de la función Show
+
+data Color = Rojo | Verde | Azul deriving Show
+
+
+
+
+
+
+Ejemplo: definamos un nuevo tipo de dato:
+
+data Persona = Persona String Int
+kami :: Persona
+kami = Persona "Kami" 18
+
+saludar :: Persona -> String
+saludar (Persona nombre edad) = "Hola, soy " ++ nombre ++ " y mi edad es " ++ show edad
+
+
+
+
+Ejemplo 2: vamos a crear figuras:
+
+data Figura = Circulo Float | Rectangulo Float Float deriving Show
+
+área :: Figura -> Float
+área (Circulo r) = pi * r * r
+área (Rectangulo base altura) = base * altura 
+
+f1 :: Figura
+f2 :: Figura
+f1 = Circulo 10
+f2 = Rectangulo 4 6
+
+
+
+Con todo esto interiorizado, podremos hacer todo tipo de combinaciones:
+
+data Color = Rojo | Verde | Azul deriving Show
+data Figura = Circulo Float Color | Rectangulo Float Float Color deriving Show
+
+f1 :: Figura
+f2 :: Figura
+f1 = Circulo 10 Rojo
+f2 = Rectangulo 4 6 Azul
+
+descripcion :: Figura -> String
+descripcion (Circulo r c) = "Circulo de radio " ++  show r ++ " y color " ++ show c
+descripción (Rectangulo b h c) = "Rectangulo de base " ++  show b ++ ", altura " ++ show h ++ " y color " ++ show c
+
+main :: IO()
+main = do
+	print (descripcion f1)
+	print (descripcion f2)
+
+
+
+
+
+Para crear aliases para tipos de datos, usamos:
+
+type Nombre = String
+type Edad = Int
+
+nombre = "Kami"
+edad = 18
+
+type Par = (Int, Int)
+sumarPar :: Par -> Int
+sumarPar (x,y) = x + y
+
+
+
+Otro ejemplo:
+
+type Nombre = String
+type Edad = Int
+
+data Persona = Persona Nombre Edad deriving Show
+
+nombrePersona :: Persona -> Nombre
+nombrePersona (Persona n _) = n
+
+edadPersona :: Persona -> Edad
+edadPersona (Persona _ e) = e
